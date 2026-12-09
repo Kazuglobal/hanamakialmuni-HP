@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans JP", "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --font-latin: "Montserrat", "Noto Sans JP", sans-serif;
+
+  --color-cream: #F8F6E9;
+  --color-wheat: #F8EFD2;
+  --color-mint: #E3F3E8;
+  --color-forest: #195E2F;
+  --color-forest-mid: #247843;
+  --color-leaf: #51A126;
+  --color-leaf-dark: #3F861B;
+  --color-line: #06C755;
+  --color-persimmon: #FF6E41;
+  --color-persimmon-dark: #E8592C;
+  --color-terracotta: #B54724;
+  --color-ink: #141F17;
+  --color-ink-muted: #455248;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    scroll-behavior: smooth;
+    background-color: #F8F6E9;
+    color: #141F17;
+    line-break: strict;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    font-feature-settings: "palt" 1;
+    line-break: strict;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    font-feature-settings: "palt" 1;
+    line-break: strict;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.jp-palt {
+  font-feature-settings: "palt" 1;
+}
+
+.jp-phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-feature-settings: "palt" 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft botanical card shadow matching mockup elevation */
+.hananou-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(31, 42, 34, 0.08);
+  box-shadow: 0 2px 10px rgba(25, 94, 47, 0.05);
+}
+
+.hananou-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+.hananou-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(25, 94, 47, 0.09);
+  border-color: rgba(25, 94, 47, 0.16);
+}
+
+/* Botanical leaf frame pattern for Digital Membership Card */
+.membership-leaf-frame {
+  background-color: #2E7D4B;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(212, 237, 178, 0.22) 0, rgba(212, 237, 178, 0.22) 12px, transparent 13px),
+    radial-gradient(circle at 88% 82%, rgba(212, 237, 178, 0.22) 0, rgba(212, 237, 178, 0.22) 14px, transparent 15px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 6px,
+      transparent 6px,
+      transparent 16px
+    );
+}
+
+/* Continuous smooth horizontal flowing card marquee */
+@keyframes hananou-marquee-flow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hananou-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hananou-marquee-flow var(--marquee-duration, 30s) linear infinite;
+}
+
+.hananou-marquee-viewport:hover .hananou-marquee-track,
+.hananou-marquee-viewport:focus-within .hananou-marquee-track,
+.hananou-marquee-viewport[data-paused="true"] .hananou-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hananou-marquee-viewport {
+    overflow-x: auto;
+  }
+  .hananou-marquee-track {
+    animation: none;
+  }
+}
