@@ -257,8 +257,8 @@ export function WavyForestFooter({
               同窓会について
             </button>
             <span className="text-white/40" aria-hidden="true">|</span>
-            <button onClick={() => onNavigate('u30')} className="hover:underline cursor-pointer whitespace-nowrap">
-              イベント
+            <button onClick={() => onNavigate('events')} className="hover:underline cursor-pointer whitespace-nowrap">
+              総会・行事
             </button>
             <span className="text-white/40" aria-hidden="true">|</span>
             <button onClick={() => onNavigate('stories')} className="hover:underline cursor-pointer whitespace-nowrap">

@@ -2,55 +2,62 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import {
   EventBooking,
-  MemberProfile,
   ModalState,
   PageId,
   SupportProject,
 } from './types';
 import {
-  DEFAULT_MEMBER,
   INITIAL_SUPPORT_PROJECTS,
 } from './data/siteData';
 import { Layout } from './components/Layout';
 import { Modals } from './components/Modals';
 import { AlumniChatbot } from './components/AlumniChatbot';
 import { HomePage } from './pages/HomePage';
-import { U30Page } from './pages/U30Page';
+import { AlumniEventsPage } from './pages/AlumniEventsPage';
 import { StoriesPage } from './pages/StoriesPage';
 import { AboutPage } from './pages/AboutPage';
 import { SupportFundPage } from './pages/SupportFundPage';
 import { MarchePage } from './pages/MarchePage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsOfServicePage } from './pages/TermsOfServicePage';
 
 const STORAGE_KEY = 'hananou_alumni_state_v2';
 
 const VALID_PAGES: PageId[] = [
   'home',
-  'u30',
+  'events',
   'stories',
   'about',
   'support',
   'marche',
   'contact',
+  'privacy',
+  'terms',
 ];
 
 const PAGE_DOC_TITLES: Record<PageId, string> = {
   home: '花農同窓会｜岩手県立花巻農業高等学校 同窓会公式WEB',
-  u30: 'U-30コミュニティ＆イベント｜花農同窓会',
+  events: '総会・行事＆交流ひろば｜花農同窓会',
   stories: '卒業生インタビュー・花農の『今』｜花農同窓会',
   about: '同窓会について｜花農同窓会',
   support: '母校支援・応援基金｜花農同窓会',
   marche: '同窓生お仕事マルシェ｜花農同窓会',
   contact: 'お問い合わせ・各種手続き｜花農同窓会',
+  privacy: 'プライバシーポリシー｜花農同窓会',
+  terms: '利用規約｜花農同窓会',
 };
 
-function getPageFromHash(): PageId {
+function getPageFromLocation(): PageId {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (path === 'privacy' || path === 'terms') {
+    return path;
+  }
   const raw = window.location.hash.replace(/^#\/?/, '').trim() as PageId;
   return VALID_PAGES.includes(raw) ? raw : 'home';
 }
 
 interface SavedState {
-  member: MemberProfile;
   eventBookings: Record<string, EventBooking>;
   joinedCircleIds: string[];
   projects: SupportProject[];
@@ -63,7 +70,6 @@ function loadSavedState(): SavedState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<SavedState>;
       return {
-        member: { ...DEFAULT_MEMBER, ...(parsed.member || {}) },
         eventBookings: parsed.eventBookings || {},
         joinedCircleIds: parsed.joinedCircleIds || [],
         projects: parsed.projects || INITIAL_SUPPORT_PROJECTS,
@@ -74,7 +80,6 @@ function loadSavedState(): SavedState {
     // Ignore storage read errors
   }
   return {
-    member: DEFAULT_MEMBER,
     eventBookings: {},
     joinedCircleIds: [],
     projects: INITIAL_SUPPORT_PROJECTS,
@@ -83,8 +88,8 @@ function loadSavedState(): SavedState {
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>(() => getPageFromHash());
-  const [history, setHistory] = useState<PageId[]>(() => [getPageFromHash()]);
+  const [currentPage, setCurrentPage] = useState<PageId>(() => getPageFromLocation());
+  const [history, setHistory] = useState<PageId[]>(() => [getPageFromLocation()]);
   const [modal, setModal] = useState<ModalState>({ type: null });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -94,7 +99,6 @@ export default function App() {
     initial.current = loadSavedState();
   }
 
-  const [member, setMember] = useState<MemberProfile>(initial.current.member);
   const [eventBookings, setEventBookings] = useState<Record<string, EventBooking>>(
     initial.current.eventBookings
   );
@@ -109,19 +113,22 @@ export default function App() {
   }, [currentPage]);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const page = getPageFromHash();
+    const syncFromLocation = () => {
+      const page = getPageFromLocation();
       setCurrentPage(page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
 
   useEffect(() => {
     try {
       const payload: SavedState = {
-        member,
         eventBookings,
         joinedCircleIds,
         projects,
@@ -131,7 +138,7 @@ export default function App() {
     } catch {
       // Ignore storage write errors
     }
-  }, [member, eventBookings, joinedCircleIds, projects, totalRaisedBonus]);
+  }, [eventBookings, joinedCircleIds, projects, totalRaisedBonus]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -139,11 +146,24 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 3200);
   };
 
-  const navigate = (page: PageId) => {
+  const syncUrlForPage = (page: PageId) => {
+    if (page === 'privacy' || page === 'terms') {
+      const targetPath = `/${page}`;
+      if (window.location.pathname !== targetPath || window.location.hash) {
+        window.history.pushState(null, '', targetPath);
+      }
+      return;
+    }
     const targetHash = page === 'home' ? '#/' : `#/${page}`;
-    if (window.location.hash !== targetHash) {
+    if (window.location.pathname !== '/') {
+      window.history.pushState(null, '', `/${targetHash}`);
+    } else if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     }
+  };
+
+  const navigate = (page: PageId) => {
+    syncUrlForPage(page);
     setCurrentPage(page);
     setHistory((prev) => (prev[prev.length - 1] === page ? prev : [...prev, page]));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -154,10 +174,7 @@ export default function App() {
       const nextHistory = history.slice(0, -1);
       const prevPage = nextHistory[nextHistory.length - 1];
       setHistory(nextHistory);
-      const targetHash = prevPage === 'home' ? '#/' : `#/${prevPage}`;
-      if (window.location.hash !== targetHash) {
-        window.location.hash = targetHash;
-      }
+      syncUrlForPage(prevPage);
       setCurrentPage(prevPage);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
@@ -172,11 +189,6 @@ export default function App() {
       ...prev,
       [eventId]: { eventId, bookingCode: code, guests, note, bookedAt: today },
     }));
-    setMember((m) => ({
-      ...m,
-      eventsAttended: m.eventsAttended + 1,
-      points: m.points + 100,
-    }));
   };
 
   const handleCancelEvent = (eventId: string) => {
@@ -185,11 +197,6 @@ export default function App() {
       delete next[eventId];
       return next;
     });
-    setMember((m) => ({
-      ...m,
-      eventsAttended: Math.max(5, m.eventsAttended - 1),
-      points: Math.max(0, m.points - 100),
-    }));
   };
 
   const handleToggleJoinCircle = (circleId: string) => {
@@ -205,7 +212,6 @@ export default function App() {
       )
     );
     setTotalRaisedBonus((prev) => prev + amount);
-    setMember((m) => ({ ...m, points: m.points + Math.round(amount / 100) }));
   };
 
   const focusMarcheSearch = () => {
@@ -220,8 +226,8 @@ export default function App() {
         onNavigate={navigate}
         onBack={handleBack}
         onOpenLineModal={() => setModal({ type: 'line' })}
-        onOpenPrivacy={() => setModal({ type: 'privacy' })}
-        onOpenTerms={() => setModal({ type: 'terms' })}
+        onOpenPrivacy={() => navigate('privacy')}
+        onOpenTerms={() => navigate('terms')}
         onFocusMarcheSearch={focusMarcheSearch}
       >
         {currentPage === 'home' && (
@@ -234,13 +240,14 @@ export default function App() {
           />
         )}
 
-        {currentPage === 'u30' && (
-          <U30Page
+        {currentPage === 'events' && (
+          <AlumniEventsPage
             bookedEventIds={Object.keys(eventBookings)}
             joinedCircleIds={joinedCircleIds}
             onOpenEvent={(event) => setModal({ type: 'event', payload: { event } })}
             onOpenCircle={(circle) => setModal({ type: 'circle', payload: { circle } })}
             onOpenLineModal={() => setModal({ type: 'line' })}
+            onNavigate={navigate}
           />
         )}
 
@@ -280,14 +287,20 @@ export default function App() {
         )}
 
         {currentPage === 'contact' && <ContactPage />}
+
+        {currentPage === 'privacy' && (
+          <PrivacyPolicyPage onNavigate={navigate} onNotify={showToast} />
+        )}
+
+        {currentPage === 'terms' && (
+          <TermsOfServicePage onNavigate={navigate} onNotify={showToast} />
+        )}
       </Layout>
 
       <Modals
         key={`${modal.type || 'closed'}-${JSON.stringify(modal.payload?.docType || '')}`}
         modal={modal}
         onClose={() => setModal({ type: null })}
-        member={member}
-        onUpdateMember={setMember}
         eventBookings={eventBookings}
         onBookEvent={handleBookEvent}
         onCancelEvent={handleCancelEvent}

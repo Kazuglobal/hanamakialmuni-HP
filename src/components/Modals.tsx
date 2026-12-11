@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import {
   EventBooking,
-  MemberProfile,
   ModalState,
   SupportProject,
 } from '../types';
@@ -29,15 +28,13 @@ import {
   NewsItem,
   OFFICERS_LIST,
   StoryItem,
-  U30Event,
+  AlumniEvent,
 } from '../data/siteData';
-import { LineIcon } from './BotanicalIcons';
+import { LineConnectModalContent } from './LineConnectModalContent';
 
 interface ModalsProps {
   modal: ModalState;
   onClose: () => void;
-  member: MemberProfile;
-  onUpdateMember: (updated: MemberProfile) => void;
   eventBookings: Record<string, EventBooking>;
   onBookEvent: (eventId: string, guests: number, note: string) => void;
   onCancelEvent: (eventId: string) => void;
@@ -50,8 +47,6 @@ interface ModalsProps {
 export function Modals({
   modal,
   onClose,
-  member,
-  onUpdateMember,
   eventBookings,
   onBookEvent,
   onCancelEvent,
@@ -60,7 +55,6 @@ export function Modals({
   onDonate,
   onNotify,
 }: ModalsProps) {
-  const [lineLinked, setLineLinked] = useState(false);
   const [donateAmount, setDonateAmount] = useState(3000);
   const [donateDone, setDonateDone] = useState(false);
   const [donateMethod, setDonateMethod] = useState('クレジットカード・スマホ決済');
@@ -102,43 +96,7 @@ export function Modals({
   const renderContent = () => {
     switch (modal.type) {
       case 'line':
-        return (
-          <div className="text-center space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#06C755] mx-auto flex items-center justify-center shadow-md">
-              <LineIcon className="w-11 h-11" />
-            </div>
-            <div>
-              <h3 className="font-display font-extrabold text-xl text-[#1A241D]">
-                花農同窓会 LINE公式アカウント連携
-              </h3>
-              <p className="mt-1.5 text-sm text-[#4C584F] leading-relaxed">
-                LINE連携により、総会・イベントのワンタップ出欠回答、最新のお知らせ配信、U-30オープンチャットへの参加がご利用いただけます。
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#FAF8EF] p-3.5 text-left text-xs text-[#354238] space-y-1">
-              <div className="font-bold text-[#195E2F]">連携会員情報</div>
-              <div>お名前：{member.name}（{member.gradYear}・{member.department}）</div>
-              <div className="tabular-nums">会員番号：{member.memberNo}</div>
-            </div>
-            {lineLinked ? (
-              <div className="rounded-xl bg-[#E3F3E8] p-4 text-[#195E2F] font-bold text-sm flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-5 h-5 shrink-0" />
-                LINE連携が完了しました（+50pt付与）
-              </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setLineLinked(true);
-                  onUpdateMember({ ...member, points: member.points + 50 });
-                  onNotify('LINE公式アカウントとの連携が完了しました');
-                }}
-                className="w-full py-3.5 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-extrabold text-sm cursor-pointer shadow-sm"
-              >
-                LINEアカウントで連携・友だち追加する
-              </button>
-            )}
-          </div>
-        );
+        return <LineConnectModalContent onNotify={onNotify} />;
 
       case 'news': {
         const item = modal.payload?.item as NewsItem;
@@ -213,7 +171,7 @@ export function Modals({
                   </div>
                 ) : (
                   <div className="space-y-2">
-                    <div className="text-xs font-bold text-[#4C584F]">Web出欠回答（会員番号：{member.memberNo}）</div>
+                    <div className="text-xs font-bold text-[#4C584F]">Web出欠回答（かんたん回答）</div>
                     <div className="grid grid-cols-2 gap-2.5">
                       <button
                         onClick={() => {
@@ -243,7 +201,7 @@ export function Modals({
       }
 
       case 'event': {
-        const evt = modal.payload?.event as U30Event;
+        const evt = modal.payload?.event as AlumniEvent;
         if (!evt) return null;
         const existing = eventBookings[evt.id];
         return (
@@ -297,7 +255,7 @@ export function Modals({
                     参加予約が確定しています
                   </div>
                   <div className="tabular-nums">予約受付番号：<strong>{existing.bookingCode}</strong></div>
-                  <div className="tabular-nums">参加人数：{existing.guests}名 ／ 申込者：{member.name}</div>
+                  <div className="tabular-nums">参加人数：{existing.guests}名</div>
                   {existing.note && <div>ひとこと：{existing.note}</div>}
                 </div>
                 <button
@@ -315,7 +273,7 @@ export function Modals({
                 onSubmit={(e) => {
                   e.preventDefault();
                   onBookEvent(evt.id, guestCount, bookingNote.trim());
-                  onNotify(`「${evt.title}」の参加予約が完了しました（+100pt）`);
+                  onNotify(`「${evt.title}」の参加予約が完了しました`);
                 }}
                 className="space-y-3 pt-1 border-t border-[#1F2A22]/8"
               >
@@ -348,7 +306,7 @@ export function Modals({
                   type="submit"
                   className="w-full py-3 rounded-full bg-[#FF6E41] hover:bg-[#EB5A2D] text-white font-extrabold text-sm cursor-pointer shadow-sm"
                 >
-                  このイベントに参加予約する（+100pt）
+                  このイベントに参加予約する
                 </button>
               </form>
             )}
@@ -559,7 +517,7 @@ export function Modals({
                 大正10年に宮沢賢治先生が教壇に立たれ、「下ノ畑ニ居リマス」の言葉に象徴される現場主義と共生の精神を育まれた母校は、一世紀以上にわたり地域農業と社会を支える数多くの人材を輩出してまいりました。
               </p>
               <p>
-                現在、同窓会では理事会およびU-30企画委員会での活発な議論を経て、公式WEBサイト・U-30コミュニティ・お仕事マルシェを統合した新しい交流基盤を整えました。世代や居住地を越えて「土に学び、未来を耕す」絆を深め、現役生徒の挑戦を力強く支えてまいります。今後とも変わらぬご参画をお願い申し上げます。
+                現在、同窓会では理事会および行事交流企画委員会での活発な議論を経て、公式WEBサイト・総会・行事＆交流ひろば・お仕事マルシェを統合した新しい交流基盤を整えました。世代や居住地を越えて「土に学び、未来を耕す」絆を深め、現役生徒の挑戦を力強く支えてまいります。今後とも変わらぬご参画をお願い申し上げます。
               </p>
             </div>
           </div>
@@ -866,7 +824,7 @@ export function Modals({
               </p>
               <p>
                 <strong>1. 利用目的：</strong>
-                定時総会・支部総会・U-30交流会のご案内、会報誌の発送、母校応援基金の受領管理、および会員名簿の維持管理に限定して利用いたします。
+                定時総会・支部総会・行事・同期会・交流会のご案内、会報誌の発送、母校応援基金の受領管理、およびお問い合わせへの対応に限定して利用いたします。
               </p>
               <p>
                 <strong>2. 第三者提供の制限：</strong>
@@ -924,7 +882,11 @@ export function Modals({
         className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div
+        className={`relative z-10 w-full ${
+          modal.type === 'line' ? 'sm:max-w-xl' : 'sm:max-w-lg'
+        } bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden`}
+      >
         <div className="flex items-center justify-between px-5 pt-3.5 pb-2 border-b border-[#1F2A22]/6">
           <div className="w-10 h-1 rounded-full bg-[#1F2A22]/15 mx-auto sm:hidden" />
           <button

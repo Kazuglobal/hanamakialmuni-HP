@@ -28,25 +28,27 @@ interface ChatMessage {
 
 const PAGE_LABELS: Record<PageId, string> = {
   home: 'ホームを開く',
-  u30: 'U-30イベント・サークルを見る',
+  events: '総会・行事＆交流ひろばを見る',
   stories: '卒業生インタビューを読む',
   about: '同窓会・総会資料を見る',
   support: '母校支援・応援基金へ',
   marche: 'お仕事マルシェ・求人を見る',
   contact: 'お問い合わせ・手続きへ',
+  privacy: 'プライバシーポリシーを見る',
+  terms: '利用規約を見る',
 };
 
 const QUICK_PROMPTS = [
   '2026年度総会の日程は？',
-  'U-30イベントの参加方法',
+  '行事・同期会の参加方法',
   '協賛店の優待特典を教えて',
-  '住所変更・証明書発行',
+  '住所変更・会報誌設定',
 ];
 
 const INITIAL_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'model',
-  text: 'こんにちは！花農同窓会コンシェルジュです。\n総会・U-30イベント・協賛店の優待特典・母校応援基金・住所変更など、気になることを何でもお尋ねください。',
+  text: 'こんにちは！花農同窓会コンシェルジュです。\n総会・交流行事・同期会告知・協賛店の優待特典・母校応援基金・住所変更など、気になることを何でもお尋ねください。',
 };
 
 export function AlumniChatbot({ currentPage, onNavigate }: AlumniChatbotProps) {

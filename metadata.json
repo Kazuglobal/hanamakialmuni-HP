@@ -1,6 +1,6 @@
 {
   "name": "花農同窓会 公式WEBサイト",
-  "description": "岩手県立花巻農業高等学校 同窓会公式ホームページ。若手からシニアまで、つながる花農の輪。U-30コミュニティ、卒業生インタビュー、母校支援基金、お仕事マルシェなど。",
+  "description": "岩手県立花巻農業高等学校 同窓会公式ホームページ。若手からシニアまで、つながる花農の輪。総会・行事・同期会交流ひろば、卒業生インタビュー、母校支援基金、お仕事マルシェなど。",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

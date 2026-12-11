@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   MapPin,
   Mail,
-  FileBadge2,
   CalendarClock,
   CheckCircle2,
   Phone,
@@ -23,7 +22,6 @@ const TOPICS = [
   'イベントについて',
   '会員情報変更（住所・連絡先）',
   '会報誌の送付設定',
-  '証明書・発行手続き',
   'お仕事掲載・求人の相談',
   'その他',
 ];
@@ -57,14 +55,6 @@ export function ContactPage({ defaultTopic }: ContactPageProps) {
       iconColor: '#2E8E7E',
       topicValue: '会報誌の送付設定',
       template: '【ご希望の設定】\n・デジタル会報誌へ切替 / 送付再開 / 送付停止：',
-    },
-    {
-      title: '証明書・発行手続き',
-      sub: 'Certificates',
-      icon: FileBadge2,
-      iconColor: '#3B9453',
-      topicValue: '証明書・発行手続き',
-      template: '【必要証明書の種類・部数】\n例：卒業証明書 1部（用途：）',
     },
     {
       title: 'イベント参加の変更',
@@ -153,9 +143,9 @@ export function ContactPage({ defaultTopic }: ContactPageProps) {
             お問い合わせ・各種お手続き
           </h2>
           <p className="mt-1.5 text-[11.5px] sm:text-[14px] text-[#4C584F] leading-relaxed jp-phrase">
-            住所変更、会報誌の送付停止・再開、証明書発行、
+            住所変更、会報誌の送付停止・再開、
             <br />
-            お問い合わせはこちらから。
+            イベント参加変更やお問い合わせはこちらから。
           </p>
         </div>
       </section>
@@ -167,7 +157,7 @@ export function ContactPage({ defaultTopic }: ContactPageProps) {
             よくあるお手続き（Webで完結）
           </h3>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
             {quickProcedures.map((proc) => {
               const Icon = proc.icon;
               return (

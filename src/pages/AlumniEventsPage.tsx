@@ -1,43 +1,45 @@
 import React, { useRef } from 'react';
-import { Sun, CheckCircle2 } from 'lucide-react';
-import { U30_CIRCLES, U30_EVENTS, CircleGroup, U30Event } from '../data/siteData';
+import { CalendarDays, CheckCircle2, Megaphone, ArrowRight, Users } from 'lucide-react';
+import { ALUMNI_GROUPS, ALUMNI_EVENTS, CircleGroup, AlumniEvent } from '../data/siteData';
+import { PageId } from '../types';
 import { LineIcon, SparkleIcon, SproutDoodle } from '../components/BotanicalIcons';
 import { AutoSlideCarousel } from '../components/AutoSlideCarousel';
 import { useHeroGsap } from '../hooks/useHeroGsap';
 
-interface U30PageProps {
+interface AlumniEventsPageProps {
   bookedEventIds: string[];
   joinedCircleIds: string[];
-  onOpenEvent: (event: U30Event) => void;
+  onOpenEvent: (event: AlumniEvent) => void;
   onOpenCircle: (circle: CircleGroup) => void;
   onOpenLineModal: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
-export function U30Page({
+export function AlumniEventsPage({
   bookedEventIds,
   joinedCircleIds,
   onOpenEvent,
   onOpenCircle,
   onOpenLineModal,
-}: U30PageProps) {
+  onNavigate,
+}: AlumniEventsPageProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   useHeroGsap(heroRef);
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* Playful U-30 Hero Banner matching IMG_4656 */}
+      {/* All-Generation Alumni Events & Reunions Hero Banner */}
       <section ref={heroRef} className="relative bg-[#FFF8EB] overflow-hidden border-b border-[#1F2A22]/6">
-        {/* Organic decorative pastel corner shapes */}
         <svg
           viewBox="0 0 800 340"
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-0 w-full h-full"
           aria-hidden="true"
         >
-          <path d="M0,0 L210,0 C175,55 95,62 0,118 Z" fill="#F68459" opacity="0.88" />
-          <path d="M560,0 L800,0 L800,155 C725,130 665,65 560,0 Z" fill="#F9C943" opacity="0.9" />
-          <path d="M0,210 C85,225 145,275 215,340 L0,340 Z" fill="#77B96F" opacity="0.82" />
-          <path d="M440,340 C540,285 680,255 800,220 L800,340 Z" fill="#8CC56A" opacity="0.72" />
+          <path d="M0,0 L210,0 C175,55 95,62 0,118 Z" fill="#F68459" opacity="0.82" />
+          <path d="M560,0 L800,0 L800,155 C725,130 665,65 560,0 Z" fill="#F9C943" opacity="0.85" />
+          <path d="M0,210 C85,225 145,275 215,340 L0,340 Z" fill="#77B96F" opacity="0.78" />
+          <path d="M440,340 C540,285 680,255 800,220 L800,340 Z" fill="#8CC56A" opacity="0.68" />
           <path
             d="M160,12 C230,68 310,48 370,6"
             stroke="#F4C753"
@@ -55,36 +57,36 @@ export function U30Page({
                 data-gsap="hero-copy"
                 className="font-display font-bold text-[11.5px] sm:text-[15px] text-[#28332B]"
               >
-                若手同窓生の「つながる」場所。
+                全世代の卒業生が集い、つながる場所。
               </p>
-              <h2 className="mt-1 font-display font-black text-[22px] sm:text-[36px] lg:text-[42px] leading-[1.18] tracking-[-0.025em] text-[#101B13] overflow-hidden">
+              <h2 className="mt-1 font-display font-black text-[20px] sm:text-[34px] lg:text-[40px] leading-[1.2] tracking-[-0.025em] text-[#101B13] overflow-hidden">
                 <span data-gsap="hero-line" className="inline-block">
-                  U-30花農サークル
+                  総会・行事＆交流ひろば
                 </span>
               </h2>
               <p
                 data-gsap="hero-copy"
                 className="mt-2.5 text-[11px] sm:text-[14px] leading-[1.6] text-[#354238]"
               >
-                U-30世代（卒業1〜12年目）のための交流・イベント情報。同期も先輩も、ゆるっとつながろう！
+                定時総会や秋の収穫祭BBQ、羅須地人見学会から同期会・学科別交流グループまで。昭和・平成・令和の同窓生が世代を越えて集えます。
               </p>
 
               <div
                 data-gsap="hero-cta"
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#EE7F50] text-[#D96030] font-bold text-[11.5px] sm:text-[13px] shadow-xs"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#195E2F]/25 text-[#195E2F] font-bold text-[11px] sm:text-[13px] shadow-xs"
               >
-                <Sun className="w-4 h-4 text-[#F3B032] fill-[#F3B032]" />
-                <span>U-30限定</span>
+                <Users className="w-4 h-4 text-[#51A126]" />
+                <span>全世代・ご家族参加OK</span>
               </div>
             </div>
 
-            {/* Right 3-Polaroid Photo Cluster */}
+            {/* Right Photo Cluster */}
             <div className="col-span-6 sm:col-span-6 lg:col-span-5 flex justify-end">
               <div className="relative w-full max-w-[210px] sm:max-w-[300px] lg:max-w-[340px]">
                 <img
                   data-gsap="hero-media"
                   src="/assets/crops/u30_hero_photos.jpg"
-                  alt="U-30花農サークルの仲間たち"
+                  alt="花農同窓会の行事・交流イベントの様子"
                   className="w-full h-auto rounded-2xl shadow-md object-cover will-change-transform"
                   referrerPolicy="no-referrer"
                 />
@@ -100,7 +102,7 @@ export function U30Page({
         </div>
       </section>
 
-      {/* UPCOMING EVENTS | 注目イベント */}
+      {/* UPCOMING EVENTS | 2026年度 主要行事・交流イベント */}
       <section className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-6 sm:pt-9 pb-7">
         <div className="flex items-center gap-2.5 mb-4">
           <h2 className="font-latin font-extrabold text-[17px] sm:text-[21px] tracking-tight text-[#1F2A22]">
@@ -108,12 +110,12 @@ export function U30Page({
           </h2>
           <span className="h-4 w-px bg-[#1F2A22]/25" aria-hidden="true" />
           <span className="font-display font-bold text-[15px] sm:text-[18px] text-[#1F2A22]">
-            注目イベント
+            2026年度 主要行事・交流イベント
           </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-          {U30_EVENTS.map((evt) => {
+          {ALUMNI_EVENTS.map((evt) => {
             const isBooked = bookedEventIds.includes(evt.id);
             return (
               <article
@@ -122,7 +124,7 @@ export function U30Page({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF6E41] text-white font-latin font-bold text-[11px] sm:text-[12px] tracking-wide tabular-nums">
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#195E2F] text-white font-latin font-bold text-[11px] sm:text-[12px] tracking-wide tabular-nums">
                       <span>{evt.code}</span>
                       <span className="opacity-60">|</span>
                       <span>{evt.dateTimeLabel}</span>
@@ -194,31 +196,36 @@ export function U30Page({
         </div>
       </section>
 
-      {/* U-30サークル・活動グループ (Warm Wheat Band #F8EFD2) */}
+      {/* 同期会・テーマ別 同窓生グループ (Warm Wheat Band #F8EFD2) */}
       <section className="bg-[#F8EFD2] py-6 sm:py-9 border-y border-[#1F2A22]/6">
         <div className="max-w-5xl mx-auto px-3.5 sm:px-6">
-          <h2 className="font-display font-extrabold text-[16px] sm:text-[20px] text-[#1F2A22] mb-3.5">
-            U-30サークル・活動グループ
-          </h2>
+          <div className="flex items-center justify-between gap-2 mb-3.5">
+            <h2 className="font-display font-extrabold text-[16px] sm:text-[20px] text-[#1F2A22]">
+              同期会・テーマ別 同窓生グループ
+            </h2>
+            <span className="text-[11px] sm:text-xs font-bold text-[#667368]">
+              全世代参加OK
+            </span>
+          </div>
 
           <AutoSlideCarousel
-            ariaLabel="U-30サークル・活動グループ一覧"
+            ariaLabel="同期会・テーマ別 同窓生グループ一覧"
             intervalMs={3800}
             gapClassName="gap-3 sm:gap-5"
           >
-            {U30_CIRCLES.map((circle) => {
-              const joined = joinedCircleIds.includes(circle.id);
-              const memberCount = circle.members + (joined ? 1 : 0);
+            {ALUMNI_GROUPS.map((group) => {
+              const joined = joinedCircleIds.includes(group.id);
+              const memberCount = group.members + (joined ? 1 : 0);
               return (
                 <button
-                  key={circle.id}
-                  onClick={() => onOpenCircle(circle)}
+                  key={group.id}
+                  onClick={() => onOpenCircle(group)}
                   className="hananou-card hananou-card-hover shrink-0 w-[188px] sm:w-[252px] lg:w-[300px] snap-start rounded-2xl overflow-hidden text-left flex flex-col cursor-pointer group"
                 >
                   <div className="w-full aspect-[3/2] overflow-hidden bg-[#EAE5D0]">
                     <img
-                      src={circle.image}
-                      alt={circle.title}
+                      src={group.image}
+                      alt={group.title}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                     />
@@ -227,7 +234,7 @@ export function U30Page({
                     <div>
                       <div className="flex items-center justify-between gap-1">
                         <h3 className="font-display font-extrabold text-[12.5px] sm:text-[15px] text-[#1F2A22] jp-palt">
-                          {circle.title}
+                          {group.title}
                         </h3>
                         {joined && (
                           <span className="text-[10px] font-bold text-[#195E2F] bg-[#E3F3E8] px-1.5 py-0.5 rounded-full shrink-0">
@@ -236,10 +243,10 @@ export function U30Page({
                         )}
                       </div>
                       <p className="mt-0.5 text-[10.5px] sm:text-[12px] text-[#667368] tabular-nums">
-                        メンバー：{memberCount}名
+                        参加目安：{memberCount}名
                       </p>
                       <p className="mt-1.5 text-[10.5px] sm:text-[12.5px] leading-[1.45] text-[#354238] jp-palt">
-                        {circle.summary}
+                        {group.summary}
                       </p>
                     </div>
                     <span className="mt-2.5 text-[11px] font-bold text-[#195E2F] hidden sm:inline-block">
@@ -253,10 +260,43 @@ export function U30Page({
         </div>
       </section>
 
-      {/* LINEオープンチャットに参加しよう！ */}
-      <section className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-7 sm:pt-10 pb-2">
+      {/* 同期会・クラス会・支部会の開催告知サポート */}
+      <section className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-7 sm:pt-9">
+        <div className="hananou-card rounded-2xl p-4 sm:p-6 bg-white border border-[#195E2F]/14">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-11 h-11 rounded-2xl bg-[#E3F3E8] text-[#195E2F] flex items-center justify-center shrink-0">
+                <Megaphone className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#195E2F]">
+                  <CalendarDays className="w-3.5 h-3.5" />
+                  <span>幹事様サポート（無料掲載）</span>
+                </div>
+                <h3 className="mt-0.5 font-display font-extrabold text-[15px] sm:text-[18px] text-[#1F2A22]">
+                  同期会・クラス会・部活OB会の開催告知を掲載できます
+                </h3>
+                <p className="mt-1 text-[11.5px] sm:text-[13px] text-[#4C584F] leading-relaxed">
+                  卒業周年同窓会（還暦・古希・10周年など）や部活動OB・OG会の開催案内を、公式WEBサイトおよびLINE公式アカウントのエリア・行事タグ配信でお知らせできます。
+                </p>
+              </div>
+            </div>
+
+            <button
+              onClick={() => onNavigate('contact')}
+              className="w-full sm:w-auto sm:min-w-[200px] py-3 px-5 rounded-xl bg-[#195E2F] hover:bg-[#144B25] active:scale-[0.98] text-white font-extrabold text-[13px] sm:text-[14px] inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs whitespace-nowrap"
+            >
+              <span>事務局へ告知を相談する</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* LINE公式アカウントで総会・行事のお知らせを受け取ろう！ */}
+      <section className="max-w-5xl mx-auto px-3.5 sm:px-6 pt-6 sm:pt-8 pb-2">
         <h2 className="font-display font-extrabold text-[16px] sm:text-[20px] text-[#1F2A22] mb-3.5">
-          LINEオープンチャットに参加しよう！
+          総会・行事・同期会のご案内をLINEで受け取る
         </h2>
 
         <div className="rounded-2xl bg-[#06C755] p-4 sm:p-6 text-white shadow-sm shadow-[#06C755]/25">
@@ -265,13 +305,10 @@ export function U30Page({
               <LineIcon className="w-11 h-11 sm:w-13 sm:h-13 shrink-0 shadow-xs" />
               <div>
                 <h3 className="font-display font-extrabold text-[14.5px] sm:text-[17px] leading-snug">
-                  U-30限定オープンチャット
-                  <span className="font-medium text-[12px] sm:text-[13.5px] ml-1">
-                    （匿名参加OK）
-                  </span>
+                  花農同窓会 LINE公式アカウント
                 </h3>
                 <p className="mt-0.5 text-[11.5px] sm:text-[13px] text-white/90">
-                  イベント情報や日常の気軽なやり取りはこちらから！
+                  「総会・全体お知らせ」「行事・同期会」「お住まいの支部エリア」など、欲しい情報だけを受け取れます。
                 </p>
               </div>
             </div>
@@ -280,7 +317,7 @@ export function U30Page({
               onClick={onOpenLineModal}
               className="w-full sm:w-auto sm:min-w-[220px] py-3 px-6 rounded-xl bg-white hover:bg-[#F5FBF6] active:scale-[0.98] text-[#195E2F] font-extrabold text-[13.5px] sm:text-[14px] transition-all cursor-pointer shadow-xs whitespace-nowrap"
             >
-              LINEオープンチャットに入る
+              配信タグを選んで友だち追加
             </button>
           </div>
         </div>

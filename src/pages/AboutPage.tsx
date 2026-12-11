@@ -223,34 +223,34 @@ export function AboutPage({
             <p className="text-[#354238] leading-relaxed">主な活動：{selectedBranch.activity}</p>
           </div>
 
-          {/* Young Board / U-30 Committee Link Strip */}
+          {/* Alumni Events & Reunion Committee Link Strip */}
           <button
-            onClick={() => onNavigate('u30')}
+            onClick={() => onNavigate('events')}
             className="mt-4 w-full rounded-xl bg-[#FBF7EB] hover:bg-[#F5EED8] border border-[#E6DAC0] px-4 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="flex -space-x-2 shrink-0">
                 <img
                   src="/assets/crops/avatar_u30_1.jpg"
-                  alt="若手理事1"
+                  alt="企画委員1"
                   className="w-8 h-8 rounded-full border-2 border-white object-cover"
                   referrerPolicy="no-referrer"
                 />
                 <img
                   src="/assets/crops/avatar_u30_2.jpg"
-                  alt="若手理事2"
+                  alt="企画委員2"
                   className="w-8 h-8 rounded-full border-2 border-white object-cover"
                   referrerPolicy="no-referrer"
                 />
                 <img
                   src="/assets/crops/avatar_u30_3.jpg"
-                  alt="若手理事3"
+                  alt="企画委員3"
                   className="w-8 h-8 rounded-full border-2 border-white object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <span className="font-display font-bold text-[12.5px] sm:text-[14.5px] text-[#1F2A22] truncate">
-                若手理事・U-30企画委員会も活動中！
+                総会・行事・同期会交流企画委員会も活動中！
               </span>
             </div>
             <ChevronRight className="w-4 h-4 text-[#8B6A3A] shrink-0" />

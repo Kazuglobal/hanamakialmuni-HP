@@ -1,26 +1,14 @@
 export type PageId =
   | 'home'
-  | 'u30'
+  | 'events'
   | 'stories'
   | 'about'
   | 'support'
   | 'marche'
-  | 'contact';
+  | 'contact'
+  | 'privacy'
+  | 'terms';
 
-export interface MemberProfile {
-  name: string;
-  romaji: string;
-  gradYear: string;
-  generation: string;
-  department: string;
-  memberNo: string;
-  points: number;
-  eventsAttended: number;
-  rank: string;
-  city: string;
-  occupation: string;
-  newsletterEnabled: boolean;
-}
 
 export interface SupportProject {
   id: string;

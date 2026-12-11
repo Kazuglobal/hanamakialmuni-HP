@@ -30,17 +30,19 @@ interface LayoutProps {
 
 const PAGE_TITLES: Record<PageId, string> = {
   home: '花農同窓会',
-  u30: 'U-30コミュニティ＆イベント',
+  events: '総会・行事＆交流ひろば',
   stories: '卒業生インタビュー / 花農の『今』',
   about: '同窓会について',
   support: '母校支援・応援基金',
   marche: '同窓生お仕事マルシェ',
   contact: 'お問い合わせ・各種手続き',
+  privacy: 'プライバシーポリシー',
+  terms: '利用規約',
 };
 
 const NAV_ITEMS: { id: PageId; label: string; shortLabel: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'home', label: 'ホーム', shortLabel: 'ホーム', icon: Home },
-  { id: 'u30', label: 'U-30コミュニティ＆イベント', shortLabel: 'U-30', icon: Users },
+  { id: 'events', label: '総会・行事＆交流ひろば', shortLabel: '行事・交流', icon: Users },
   { id: 'stories', label: '卒業生インタビュー・花農の今', shortLabel: '花農の今', icon: BookOpen },
   { id: 'marche', label: '同窓生お仕事マルシェ', shortLabel: 'マルシェ', icon: Store },
   { id: 'support', label: '母校支援・応援基金', shortLabel: '母校支援', icon: HeartHandshake },
@@ -128,9 +130,9 @@ export function Layout({
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={onOpenLineModal}
-              className="px-4 py-2 rounded-full bg-[#3BA81E] hover:bg-[#319018] active:scale-[0.98] text-white text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap shadow-sm shadow-[#3BA81E]/25"
+              className="px-4 py-2 rounded-full bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap shadow-sm shadow-[#06C755]/25"
             >
-              新規登録 / LINE連携
+              LINE公式アカウント連携
             </button>
           </div>
         </div>
@@ -158,9 +160,9 @@ export function Layout({
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={onOpenLineModal}
-                  className="px-3.5 py-2 rounded-full bg-[#3BA81E] hover:bg-[#319018] active:scale-[0.98] text-white text-[11px] font-bold whitespace-nowrap shrink-0 shadow-sm cursor-pointer"
+                  className="px-3.5 py-2 rounded-full bg-[#06C755] hover:bg-[#05B34C] active:scale-[0.98] text-white text-[11px] font-bold whitespace-nowrap shrink-0 shadow-sm cursor-pointer"
                 >
-                  新規登録 / LINE連携
+                  LINE公式アカウント
                 </button>
                 <button
                   onClick={() => setDrawerOpen(true)}
@@ -309,7 +311,7 @@ export function Layout({
                 }}
                 className="w-full py-3 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white font-bold text-sm shadow-sm cursor-pointer"
               >
-                LINE公式アカウント連携・新規登録
+                LINE公式アカウント連携
               </button>
               <p className="text-[11px] text-center text-[#657268]">
                 岩手県立花巻農業高等学校同窓会事務局

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ArrowRight, Calendar, Handshake } from 'lucide-react';
 import { PageId } from '../types';
-import { NEWS_ITEMS, STORIES, U30_EVENTS, NewsItem, StoryItem, U30Event } from '../data/siteData';
+import { NEWS_ITEMS, STORIES, ALUMNI_EVENTS, NewsItem, StoryItem, AlumniEvent } from '../data/siteData';
 import {
   BriefcaseQuickIcon,
   CommunityGroupIcon,
@@ -19,7 +19,7 @@ interface HomePageProps {
   onOpenLineModal: () => void;
   onOpenNews: (item: NewsItem) => void;
   onOpenStory: (story: StoryItem) => void;
-  onOpenEvent: (event: U30Event) => void;
+  onOpenEvent: (event: AlumniEvent) => void;
 }
 
 export function HomePage({
@@ -98,10 +98,10 @@ export function HomePage({
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
               <button
                 data-gsap="hero-cta"
-                onClick={() => onNavigate('u30')}
+                onClick={() => onNavigate('events')}
                 className="inline-flex items-center justify-center gap-1.5 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#51A126] hover:bg-[#41861C] active:scale-[0.98] text-white font-extrabold text-[12.5px] sm:text-[14.5px] tracking-[0.01em] shadow-sm shadow-[#51A126]/30 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>U-30若手コミュニティへ</span>
+                <span>総会・行事＆交流ひろばへ</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </button>
 
@@ -163,15 +163,15 @@ export function HomePage({
 
               <button
                 data-gsap="hero-card"
-                onClick={() => onNavigate('u30')}
+                onClick={() => onNavigate('events')}
                 className="hananou-card hananou-card-hover rounded-2xl px-1.5 py-3.5 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
               >
                 <CommunityGroupIcon className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
                 <span className="mt-1.5 font-display font-bold text-[10.5px] min-[390px]:text-[11px] sm:text-[14px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
-                  U-30交流会
+                  総会・交流会
                 </span>
                 <span className="mt-0.5 text-[9px] min-[390px]:text-[9.5px] sm:text-[11.5px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
-                  若手同窓会イベント
+                  同期会・行事案内
                 </span>
               </button>
             </div>
@@ -290,15 +290,15 @@ export function HomePage({
 
         <div className="grid grid-cols-3 gap-2 sm:gap-4">
           <button
-            onClick={() => onNavigate('u30')}
+            onClick={() => onNavigate('events')}
             className="hananou-card hananou-card-hover rounded-2xl px-1.5 py-3.5 sm:p-5 flex flex-col items-center justify-center text-center cursor-pointer"
           >
             <CommunityGroupIcon className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
             <span className="mt-2 font-display font-bold text-[10.5px] min-[390px]:text-[11px] sm:text-[14.5px] text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
-              U-30若手サークル
+              同期会・交流グループ
             </span>
             <span className="mt-1 text-[9px] min-[390px]:text-[9.5px] sm:text-[12px] text-[#667368] tracking-tight whitespace-nowrap jp-palt">
-              交流会・BBQ・勉強会
+              総会・BBQ・同期会支援
             </span>
           </button>
 
@@ -340,7 +340,7 @@ export function HomePage({
             </h2>
           </div>
           <button
-            onClick={() => onNavigate('u30')}
+            onClick={() => onNavigate('events')}
             className="text-xs font-bold text-[#195E2F] hover:underline cursor-pointer"
           >
             イベント詳細 →
@@ -348,7 +348,7 @@ export function HomePage({
         </div>
 
         <div className="hananou-card rounded-2xl overflow-hidden divide-y divide-[#1F2A22]/8">
-          {U30_EVENTS.map((evt) => (
+          {ALUMNI_EVENTS.map((evt) => (
             <button
               key={evt.id}
               onClick={() => onOpenEvent(evt)}
@@ -395,7 +395,7 @@ export function HomePage({
             <div>
               <div className="text-[11px] font-bold text-[#FF6E41]">お問い合わせ・各種手続き</div>
               <div className="font-display font-bold text-[13.5px] sm:text-[15px] text-[#1F2A22] mt-0.5">
-                住所変更・会報誌設定・証明書発行はこちら
+                住所変更・会報誌設定・イベント変更はこちら
               </div>
             </div>
             <ArrowRight className="w-4 h-4 text-[#FF6E41] shrink-0 ml-2" />
