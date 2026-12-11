@@ -5,7 +5,6 @@ import { NEWS_ITEMS, STORIES, U30_EVENTS, NewsItem, StoryItem, U30Event } from '
 import {
   BriefcaseQuickIcon,
   CommunityGroupIcon,
-  DigitalCardQuickIcon,
   FarmerQuickIcon,
   LeafBadgeIcon,
   LineIcon,
@@ -118,9 +117,9 @@ export function HomePage({
           </div>
         </section>
 
-        {/* Quick 4-Card Navigation Strip with Organic Pastel Blobs */}
+        {/* Quick 3-Card Navigation Strip with Organic Pastel Blobs */}
         <section className="relative py-2 sm:py-4">
-          {/* Left mint organic blob & Right warm yellow organic blob matching IMG_4655 */}
+          {/* Left mint organic blob & Right warm yellow organic blob */}
           <div
             data-gsap="hero-float"
             aria-hidden="true"
@@ -133,17 +132,17 @@ export function HomePage({
           />
 
           <div className="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6">
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
               <button
                 data-gsap="hero-card"
                 onClick={() => onNavigate('about')}
-                className="hananou-card hananou-card-hover rounded-2xl px-1 py-3 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
+                className="hananou-card hananou-card-hover rounded-2xl px-1.5 py-3.5 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
               >
-                <FarmerQuickIcon className="w-8 h-8 sm:w-11 sm:h-11 shrink-0" />
-                <span className="mt-1.5 font-display font-bold text-[9.5px] min-[390px]:text-[10px] sm:text-[13.5px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
+                <FarmerQuickIcon className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
+                <span className="mt-1.5 font-display font-bold text-[10.5px] min-[390px]:text-[11px] sm:text-[14px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
                   下ノ畑ニ居リマス
                 </span>
-                <span className="mt-0.5 text-[8px] min-[390px]:text-[8.5px] sm:text-[11px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
+                <span className="mt-0.5 text-[9px] min-[390px]:text-[9.5px] sm:text-[11.5px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
                   羅須地人・賢治会
                 </span>
               </button>
@@ -151,13 +150,13 @@ export function HomePage({
               <button
                 data-gsap="hero-card"
                 onClick={() => onNavigate('marche')}
-                className="hananou-card hananou-card-hover rounded-2xl px-1 py-3 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
+                className="hananou-card hananou-card-hover rounded-2xl px-1.5 py-3.5 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
               >
-                <MarcheBasketIcon className="w-8 h-8 sm:w-11 sm:h-11 shrink-0" />
-                <span className="mt-1.5 font-display font-bold text-[9.5px] min-[390px]:text-[10px] sm:text-[13.5px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
+                <MarcheBasketIcon className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
+                <span className="mt-1.5 font-display font-bold text-[10.5px] min-[390px]:text-[11px] sm:text-[14px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
                   花農マルシェ
                 </span>
-                <span className="mt-0.5 text-[8px] min-[390px]:text-[8.5px] sm:text-[11px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
+                <span className="mt-0.5 text-[9px] min-[390px]:text-[9.5px] sm:text-[11.5px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
                   同窓生農産物販売
                 </span>
               </button>
@@ -165,28 +164,14 @@ export function HomePage({
               <button
                 data-gsap="hero-card"
                 onClick={() => onNavigate('u30')}
-                className="hananou-card hananou-card-hover rounded-2xl px-1 py-3 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
+                className="hananou-card hananou-card-hover rounded-2xl px-1.5 py-3.5 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
               >
-                <CommunityGroupIcon className="w-8 h-8 sm:w-11 sm:h-11 shrink-0" />
-                <span className="mt-1.5 font-display font-bold text-[9.5px] min-[390px]:text-[10px] sm:text-[13.5px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
+                <CommunityGroupIcon className="w-9 h-9 sm:w-11 sm:h-11 shrink-0" />
+                <span className="mt-1.5 font-display font-bold text-[10.5px] min-[390px]:text-[11px] sm:text-[14px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
                   U-30交流会
                 </span>
-                <span className="mt-0.5 text-[8px] min-[390px]:text-[8.5px] sm:text-[11px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
+                <span className="mt-0.5 text-[9px] min-[390px]:text-[9.5px] sm:text-[11.5px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
                   若手同窓会イベント
-                </span>
-              </button>
-
-              <button
-                data-gsap="hero-card"
-                onClick={() => onNavigate('card')}
-                className="hananou-card hananou-card-hover rounded-2xl px-1 py-3 sm:p-4 flex flex-col items-center justify-start text-center cursor-pointer"
-              >
-                <DigitalCardQuickIcon className="w-8 h-8 sm:w-11 sm:h-11 shrink-0" />
-                <span className="mt-1.5 font-display font-bold text-[9.5px] min-[390px]:text-[10px] sm:text-[13.5px] leading-tight text-[#1F2A22] tracking-tight whitespace-nowrap jp-palt">
-                  デジタル会員証
-                </span>
-                <span className="mt-0.5 text-[8px] min-[390px]:text-[8.5px] sm:text-[11px] text-[#667368] leading-tight whitespace-nowrap jp-palt">
-                  モバイル会員証
                 </span>
               </button>
             </div>

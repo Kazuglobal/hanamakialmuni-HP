@@ -30,7 +30,6 @@ const PAGE_LABELS: Record<PageId, string> = {
   home: 'ホームを開く',
   u30: 'U-30イベント・サークルを見る',
   stories: '卒業生インタビューを読む',
-  card: 'デジタル会員証・優待を開く',
   about: '同窓会・総会資料を見る',
   support: '母校支援・応援基金へ',
   marche: 'お仕事マルシェ・求人を見る',

@@ -160,18 +160,6 @@ export function CommunityGroupIcon({ className = 'w-9 h-9' }: { className?: stri
   );
 }
 
-export function DigitalCardQuickIcon({ className = 'w-9 h-9' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 44 44" fill="none" className={className} aria-hidden="true">
-      <rect x="6" y="10" width="32" height="24" rx="4" fill="#E9F5EB" stroke="#36483C" strokeWidth="1.7" />
-      <rect x="6" y="10" width="32" height="6" rx="3" fill="#4BA35C" stroke="#36483C" strokeWidth="1.5" />
-      <circle cx="15" cy="24" r="3" fill="#F2B84B" stroke="#36483C" strokeWidth="1.4" />
-      <path d="M11 30C11.8 27.8 13.2 27 15 27C16.8 27 18.2 27.8 19 30" stroke="#36483C" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M23 22H33M23 26.5H31" stroke="#36483C" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function BriefcaseQuickIcon({ className = 'w-9 h-9' }: { className?: string }) {
   return (
     <svg viewBox="0 0 44 44" fill="none" className={className} aria-hidden="true">
@@ -179,62 +167,6 @@ export function BriefcaseQuickIcon({ className = 'w-9 h-9' }: { className?: stri
       <rect x="7" y="14" width="30" height="21" rx="4" fill="#E69B42" stroke="#36483C" strokeWidth="1.7" />
       <path d="M7 22H37" stroke="#36483C" strokeWidth="1.6" />
       <rect x="19" y="20" width="6" height="4.5" rx="1.2" fill="#FBE5B0" stroke="#36483C" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-export function GoldSealBadge({ className = 'w-14 h-16' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 76" fill="none" className={className} aria-hidden="true">
-      {/* Ribbon tails */}
-      <path d="M21 44L16 68L26 62L31 70L32 48" fill="#EB7B42" />
-      <path d="M43 44L48 68L38 62L33 70L32 48" fill="#DF632D" />
-      {/* Scalloped gold medal */}
-      <circle cx="32" cy="29" r="24" fill="#F6CC5B" stroke="#E0A62A" strokeWidth="2.2" />
-      <circle cx="32" cy="29" r="19" fill="#FCE08B" stroke="#D99B20" strokeWidth="1.4" strokeDasharray="3 2" />
-      <text x="32" y="26" textAnchor="middle" fill="#8B5608" fontSize="10" fontWeight="800">
-        U-30
-      </text>
-      <text x="32" y="37" textAnchor="middle" fill="#8B5608" fontSize="9.5" fontWeight="800">
-        正会員
-      </text>
-    </svg>
-  );
-}
-
-export function QrCodeSvg({ className = 'w-20 h-20' }: { className?: string }) {
-  // Deterministic crisp QR pattern for member card check-in
-  const modules = [
-    '111111101010101111111',
-    '100000100110001000001',
-    '101110101011101011101',
-    '101110100100101011101',
-    '101110101101001011101',
-    '100000100010101000001',
-    '111111101010101111111',
-    '000000001101000000000',
-    '101101110010110110101',
-    '010010001101001001010',
-    '110110110110110101101',
-    '001001001001001010010',
-    '101101110101101110111',
-    '000000001010010001001',
-    '111111100110101011010',
-    '100000101001010100101',
-    '101110101110111011100',
-    '101110100011000101011',
-    '101110101010110110101',
-    '100000100101001001110',
-    '111111101101101110011',
-  ];
-  return (
-    <svg viewBox="0 0 21 21" className={className} shapeRendering="crispEdges" aria-label="受付用QRコード">
-      <rect width="21" height="21" fill="#FFFFFF" />
-      {modules.map((row, y) =>
-        row.split('').map((cell, x) =>
-          cell === '1' ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#18221B" /> : null
-        )
-      )}
     </svg>
   );
 }
@@ -339,10 +271,6 @@ export function WavyForestFooter({
             <span className="text-white/40" aria-hidden="true">|</span>
             <button onClick={() => onNavigate('support')} className="hover:underline cursor-pointer whitespace-nowrap">
               母校支援
-            </button>
-            <span className="text-white/40" aria-hidden="true">|</span>
-            <button onClick={() => onNavigate('card')} className="hover:underline cursor-pointer whitespace-nowrap">
-              デジタル会員証
             </button>
             <span className="text-white/40" aria-hidden="true">|</span>
             <button onClick={() => onNavigate('contact')} className="hover:underline cursor-pointer whitespace-nowrap">

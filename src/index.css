@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Noto Sans JP", "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
-  --font-latin: "Montserrat", "Noto Sans JP", sans-serif;
+  --font-sans: "Noto Sans JP", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Noto Sans JP", "Plus Jakarta Sans", sans-serif;
+  --font-latin: "Plus Jakarta Sans", "Noto Sans JP", sans-serif;
 
   --color-cream: #F8F6E9;
   --color-wheat: #F8EFD2;

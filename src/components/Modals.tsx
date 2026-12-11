@@ -8,16 +8,12 @@ import {
   Heart,
   Calendar,
   Users,
-  Send,
-  BookOpen,
   Printer,
   Share2,
   ShieldCheck,
   FileText,
-  ChevronRight,
 } from 'lucide-react';
 import {
-  CheerMessage,
   EventBooking,
   MemberProfile,
   ModalState,
@@ -30,14 +26,12 @@ import {
   GENERAL_MEETING_REPORT,
   HISTORY_TIMELINE,
   MarcheShop,
-  NEWSLETTER_ISSUES,
   NewsItem,
   OFFICERS_LIST,
-  PARTNER_PERKS,
   StoryItem,
   U30Event,
 } from '../data/siteData';
-import { LineIcon, QrCodeSvg } from './BotanicalIcons';
+import { LineIcon } from './BotanicalIcons';
 
 interface ModalsProps {
   modal: ModalState;
@@ -50,8 +44,6 @@ interface ModalsProps {
   joinedCircleIds: string[];
   onToggleJoinCircle: (circleId: string) => void;
   onDonate: (projectId: string, amount: number) => void;
-  cheers: CheerMessage[];
-  onAddCheer: (author: string, gradYear: string, message: string) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -66,8 +58,6 @@ export function Modals({
   joinedCircleIds,
   onToggleJoinCircle,
   onDonate,
-  cheers,
-  onAddCheer,
   onNotify,
 }: ModalsProps) {
   const [lineLinked, setLineLinked] = useState(false);
@@ -75,8 +65,6 @@ export function Modals({
   const [donateDone, setDonateDone] = useState(false);
   const [donateMethod, setDonateMethod] = useState('クレジットカード・スマホ決済');
 
-  const [editForm, setEditForm] = useState(member);
-  const [cheerInput, setCheerInput] = useState('');
   const [storySubmitName, setStorySubmitName] = useState('');
   const [storySubmitBody, setStorySubmitBody] = useState('');
   const [storySubmitted, setStorySubmitted] = useState(false);
@@ -85,7 +73,6 @@ export function Modals({
   const [guestCount, setGuestCount] = useState(1);
   const [bookingNote, setBookingNote] = useState('');
   const [meetingRsvp, setMeetingRsvp] = useState<'none' | 'attend' | 'proxy'>('none');
-  const [selectedNewsletterId, setSelectedNewsletterId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!modal.type) return;
@@ -125,7 +112,7 @@ export function Modals({
                 花農同窓会 LINE公式アカウント連携
               </h3>
               <p className="mt-1.5 text-sm text-[#4C584F] leading-relaxed">
-                LINE連携により、総会・イベントのワンタップ出欠回答、デジタル会員証の即時提示、U-30オープンチャットへの参加がご利用いただけます。
+                LINE連携により、総会・イベントのワンタップ出欠回答、最新のお知らせ配信、U-30オープンチャットへの参加がご利用いただけます。
               </p>
             </div>
             <div className="rounded-xl bg-[#FAF8EF] p-3.5 text-left text-xs text-[#354238] space-y-1">
@@ -547,288 +534,6 @@ export function Modals({
           </div>
         );
 
-      case 'qr':
-        return (
-          <div className="text-center space-y-4">
-            <h3 className="font-display font-extrabold text-lg text-[#1A241D]">
-              総会受付・協賛店提示用 デジタル会員証QR
-            </h3>
-            <div className="inline-block p-4 bg-white rounded-2xl border-2 border-[#195E2F]/25 shadow-md">
-              <QrCodeSvg className="w-48 h-48 mx-auto" />
-            </div>
-            <div className="text-sm">
-              <p className="font-display font-extrabold text-lg text-[#1A241D]">{member.name}</p>
-              <p className="text-xs font-bold text-[#556158] tabular-nums">
-                {member.memberNo} ／ {member.gradYear}（{member.department}）
-              </p>
-            </div>
-            <p className="text-xs text-[#667368]">
-              同窓会総会・イベント受付、または花巻市内協賛店レジにて本画面をご提示ください。
-            </p>
-          </div>
-        );
-
-      case 'profileEdit':
-        return (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              onUpdateMember(editForm);
-              onNotify('会員プロフィール・近況情報を保存しました');
-              onClose();
-            }}
-            className="space-y-3.5"
-          >
-            <h3 className="font-display font-extrabold text-lg text-[#1A241D]">
-              登録情報・近況報告の更新
-            </h3>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-bold mb-1">氏名</label>
-                <input
-                  value={editForm.name}
-                  onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#1F2A22]/18 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold mb-1">ローマ字</label>
-                <input
-                  value={editForm.romaji}
-                  onChange={(e) => setEditForm({ ...editForm, romaji: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#1F2A22]/18 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold mb-1">卒業年度</label>
-                <input
-                  value={editForm.gradYear}
-                  onChange={(e) => setEditForm({ ...editForm, gradYear: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#1F2A22]/18 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold mb-1">学科</label>
-                <input
-                  value={editForm.department}
-                  onChange={(e) => setEditForm({ ...editForm, department: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#1F2A22]/18 text-sm"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">現在の居住エリア</label>
-              <input
-                value={editForm.city}
-                onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-[#1F2A22]/18 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold mb-1">お仕事・近況</label>
-              <input
-                value={editForm.occupation}
-                onChange={(e) => setEditForm({ ...editForm, occupation: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-[#1F2A22]/18 text-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full py-3 rounded-full bg-[#195E2F] hover:bg-[#144B25] text-white font-extrabold text-sm cursor-pointer"
-            >
-              変更内容を保存する
-            </button>
-          </form>
-        );
-
-      case 'perks':
-        return (
-          <div className="space-y-3.5">
-            <div className="flex items-center gap-2">
-              <Gift className="w-5 h-5 text-[#D95D39]" />
-              <h3 className="font-display font-extrabold text-lg text-[#1A241D]">
-                同窓生限定優待スポット一覧
-              </h3>
-            </div>
-            <p className="text-xs text-[#556158]">
-              デジタル会員証をご提示いただくと、花巻市内の協賛店舗・施設にて以下の優待サービスが受けられます。
-            </p>
-            <div className="space-y-2.5 max-h-[52vh] overflow-y-auto pr-1">
-              {PARTNER_PERKS.map((p) => (
-                <div key={p.name} className="rounded-xl bg-[#FAF8EF] border border-[#1F2A22]/8 p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-[#1A241D]">{p.name}</span>
-                    <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#E3F3E8] text-[#195E2F]">
-                      {p.category}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs font-bold text-[#B54724]">特典：{p.benefit}</p>
-                  <p className="mt-0.5 text-[11px] text-[#667368]">エリア：{p.area}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-
-      case 'newsletter': {
-        const activeIssue = NEWSLETTER_ISSUES.find((n) => n.id === selectedNewsletterId);
-        return (
-          <div className="space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-[#195E2F]" />
-                <h3 className="font-display font-extrabold text-lg text-[#1A241D]">
-                  デジタル会報誌アーカイブ
-                </h3>
-              </div>
-              {activeIssue && (
-                <button
-                  onClick={() => setSelectedNewsletterId(null)}
-                  className="text-xs font-bold text-[#195E2F] hover:underline cursor-pointer"
-                >
-                  一覧へ戻る
-                </button>
-              )}
-            </div>
-
-            {activeIssue ? (
-              <div className="space-y-3.5">
-                <div className="rounded-xl bg-[#E3F3E8]/70 p-4">
-                  <div className="text-xs font-bold text-[#195E2F]">{activeIssue.issue} ／ {activeIssue.publishedAt}</div>
-                  <h4 className="mt-1 font-display font-extrabold text-base text-[#1A241D]">
-                    {activeIssue.title}
-                  </h4>
-                </div>
-                <div className="space-y-2">
-                  <div className="text-xs font-bold text-[#556158]">掲載コンテンツ目次</div>
-                  {activeIssue.highlights.map((h) => (
-                    <div key={h} className="rounded-xl bg-[#FAF8EF] p-3 text-xs sm:text-sm text-[#2F3B32] leading-relaxed">
-                      ・{h}
-                    </div>
-                  ))}
-                </div>
-                <button
-                  onClick={() => window.print()}
-                  className="w-full py-2.5 rounded-full border border-[#195E2F] text-[#195E2F] hover:bg-[#EBF6EE] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Printer className="w-4 h-4" />
-                  この号の要約を印刷・PDF保存
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {NEWSLETTER_ISSUES.map((n) => (
-                  <button
-                    key={n.id}
-                    onClick={() => setSelectedNewsletterId(n.id)}
-                    className="w-full text-left rounded-xl bg-[#FAF8EF] hover:bg-[#F3EEDB] border border-[#1F2A22]/10 p-3.5 flex items-center justify-between gap-3 transition-colors cursor-pointer"
-                  >
-                    <div>
-                      <div className="text-xs font-bold text-[#195E2F]">{n.issue}（{n.publishedAt}）</div>
-                      <div className="font-bold text-sm text-[#1A241D] mt-0.5">{n.title}</div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-[#195E2F] shrink-0" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      }
-
-      case 'cheers':
-        return (
-          <div className="space-y-4">
-            <h3 className="font-display font-extrabold text-lg text-[#1A241D]">
-              母校応援メッセージボード
-            </h3>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (!cheerInput.trim()) return;
-                onAddCheer(member.name, `${member.gradYear}・${member.department}`, cheerInput.trim());
-                setCheerInput('');
-                onNotify('在校生への応援メッセージを投稿しました');
-              }}
-              className="flex gap-2"
-            >
-              <input
-                value={cheerInput}
-                onChange={(e) => setCheerInput(e.target.value)}
-                placeholder="後輩たちへの応援メッセージを入力..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#1F2A22]/18 text-sm"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2.5 rounded-xl bg-[#51A126] hover:bg-[#41861C] text-white font-bold text-sm flex items-center gap-1 cursor-pointer shrink-0"
-              >
-                <Send className="w-4 h-4" />
-                投稿
-              </button>
-            </form>
-            <div className="space-y-2.5 max-h-[45vh] overflow-y-auto pr-1">
-              {cheers.map((c) => (
-                <div key={c.id} className="rounded-xl bg-[#FAF8EF] p-3.5 border border-[#1F2A22]/8">
-                  <p className="text-sm text-[#1F2A22] leading-relaxed">「{c.message}」</p>
-                  <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#667368]">
-                    <span className="font-bold">{c.author}（{c.gradYear}）</span>
-                    <span className="tabular-nums">{c.date}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-
-      case 'notifications':
-        return (
-          <div className="space-y-3">
-            <h3 className="font-display font-extrabold text-lg text-[#1A241D]">お知らせ通知</h3>
-            <div className="space-y-2.5">
-              <div className="rounded-xl bg-[#E3F3E8]/60 p-3.5 text-sm">
-                <div className="font-bold text-[#195E2F]">2026年度定時総会・大懇親会のご案内</div>
-                <p className="text-xs text-[#354238] mt-1">
-                  10月17日（土）開催の定時総会について、Webからの出欠回答・委任状提出の受付を開始しました。
-                </p>
-              </div>
-              <div className="rounded-xl bg-[#FAF8EF] p-3.5 text-sm">
-                <div className="font-bold text-[#1A241D]">協賛店が新しく3店舗追加されました</div>
-                <p className="text-xs text-[#354238] mt-1">
-                  花巻温泉郷の日帰り湯や人気ベーカリーでデジタル会員証特典をご利用いただけます。
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-
-      case 'settings':
-        return (
-          <div className="space-y-4">
-            <h3 className="font-display font-extrabold text-lg text-[#1A241D]">会員・通知設定</h3>
-            <label className="flex items-center justify-between p-3.5 rounded-xl bg-[#FAF8EF] cursor-pointer">
-              <div>
-                <div className="font-bold text-sm text-[#1A241D]">デジタル会報誌の配信を受け取る</div>
-                <div className="text-xs text-[#667368]">年3回の最新号および総会案内をお届けします</div>
-              </div>
-              <input
-                type="checkbox"
-                checked={member.newsletterEnabled}
-                onChange={(e) => {
-                  onUpdateMember({ ...member, newsletterEnabled: e.target.checked });
-                  onNotify('配信設定を更新しました');
-                }}
-                className="w-5 h-5 accent-[#195E2F]"
-              />
-            </label>
-            <button
-              onClick={onClose}
-              className="w-full py-2.5 rounded-full bg-[#195E2F] text-white font-bold text-sm cursor-pointer"
-            >
-              設定を閉じる
-            </button>
-          </div>
-        );
-
       case 'chairman':
         return (
           <div className="space-y-4">
@@ -854,7 +559,7 @@ export function Modals({
                 大正10年に宮沢賢治先生が教壇に立たれ、「下ノ畑ニ居リマス」の言葉に象徴される現場主義と共生の精神を育まれた母校は、一世紀以上にわたり地域農業と社会を支える数多くの人材を輩出してまいりました。
               </p>
               <p>
-                現在、同窓会では理事会およびU-30企画委員会での活発な議論を経て、公式WEBサイト・デジタル会員証・お仕事マルシェを統合した新しい交流基盤を整えました。世代や居住地を越えて「土に学び、未来を耕す」絆を深め、現役生徒の挑戦を力強く支えてまいります。今後とも変わらぬご参画をお願い申し上げます。
+                現在、同窓会では理事会およびU-30企画委員会での活発な議論を経て、公式WEBサイト・U-30コミュニティ・お仕事マルシェを統合した新しい交流基盤を整えました。世代や居住地を越えて「土に学び、未来を耕す」絆を深め、現役生徒の挑戦を力強く支えてまいります。今後とも変わらぬご参画をお願い申し上げます。
               </p>
             </div>
           </div>
@@ -1161,7 +866,7 @@ export function Modals({
               </p>
               <p>
                 <strong>1. 利用目的：</strong>
-                定時総会・支部総会・U-30交流会のご案内、会報誌の発送、デジタル会員証の運用、母校応援基金の受領管理、および会員名簿の維持管理に限定して利用いたします。
+                定時総会・支部総会・U-30交流会のご案内、会報誌の発送、母校応援基金の受領管理、および会員名簿の維持管理に限定して利用いたします。
               </p>
               <p>
                 <strong>2. 第三者提供の制限：</strong>

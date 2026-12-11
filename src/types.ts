@@ -2,7 +2,6 @@ export type PageId =
   | 'home'
   | 'u30'
   | 'stories'
-  | 'card'
   | 'about'
   | 'support'
   | 'marche'
@@ -36,14 +35,6 @@ export interface SupportProject {
   isOutlineCta?: boolean;
 }
 
-export interface CheerMessage {
-  id: string;
-  author: string;
-  gradYear: string;
-  message: string;
-  date: string;
-}
-
 export interface EventBooking {
   eventId: string;
   bookingCode: string;
@@ -61,13 +52,6 @@ export interface ModalState {
     | 'circle'
     | 'story'
     | 'storySubmit'
-    | 'qr'
-    | 'profileEdit'
-    | 'perks'
-    | 'newsletter'
-    | 'cheers'
-    | 'notifications'
-    | 'settings'
     | 'chairman'
     | 'history'
     | 'document'

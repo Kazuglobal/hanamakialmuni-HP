@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import {
-  CheerMessage,
   EventBooking,
   MemberProfile,
   ModalState,
@@ -10,7 +9,6 @@ import {
 } from './types';
 import {
   DEFAULT_MEMBER,
-  INITIAL_CHEERS,
   INITIAL_SUPPORT_PROJECTS,
 } from './data/siteData';
 import { Layout } from './components/Layout';
@@ -19,7 +17,6 @@ import { AlumniChatbot } from './components/AlumniChatbot';
 import { HomePage } from './pages/HomePage';
 import { U30Page } from './pages/U30Page';
 import { StoriesPage } from './pages/StoriesPage';
-import { MemberCardPage } from './pages/MemberCardPage';
 import { AboutPage } from './pages/AboutPage';
 import { SupportFundPage } from './pages/SupportFundPage';
 import { MarchePage } from './pages/MarchePage';
@@ -31,7 +28,6 @@ const VALID_PAGES: PageId[] = [
   'home',
   'u30',
   'stories',
-  'card',
   'about',
   'support',
   'marche',
@@ -42,7 +38,6 @@ const PAGE_DOC_TITLES: Record<PageId, string> = {
   home: '花農同窓会｜岩手県立花巻農業高等学校 同窓会公式WEB',
   u30: 'U-30コミュニティ＆イベント｜花農同窓会',
   stories: '卒業生インタビュー・花農の『今』｜花農同窓会',
-  card: 'デジタル会員証・マイページ｜花農同窓会',
   about: '同窓会について｜花農同窓会',
   support: '母校支援・応援基金｜花農同窓会',
   marche: '同窓生お仕事マルシェ｜花農同窓会',
@@ -60,7 +55,6 @@ interface SavedState {
   joinedCircleIds: string[];
   projects: SupportProject[];
   totalRaisedBonus: number;
-  cheers: CheerMessage[];
 }
 
 function loadSavedState(): SavedState {
@@ -74,7 +68,6 @@ function loadSavedState(): SavedState {
         joinedCircleIds: parsed.joinedCircleIds || [],
         projects: parsed.projects || INITIAL_SUPPORT_PROJECTS,
         totalRaisedBonus: parsed.totalRaisedBonus || 0,
-        cheers: parsed.cheers || INITIAL_CHEERS,
       };
     }
   } catch {
@@ -86,7 +79,6 @@ function loadSavedState(): SavedState {
     joinedCircleIds: [],
     projects: INITIAL_SUPPORT_PROJECTS,
     totalRaisedBonus: 0,
-    cheers: INITIAL_CHEERS,
   };
 }
 
@@ -94,7 +86,6 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => getPageFromHash());
   const [history, setHistory] = useState<PageId[]>(() => [getPageFromHash()]);
   const [modal, setModal] = useState<ModalState>({ type: null });
-  const [unreadNotifications, setUnreadNotifications] = useState(2);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -110,7 +101,6 @@ export default function App() {
   const [joinedCircleIds, setJoinedCircleIds] = useState<string[]>(initial.current.joinedCircleIds);
   const [projects, setProjects] = useState<SupportProject[]>(initial.current.projects);
   const [totalRaisedBonus, setTotalRaisedBonus] = useState<number>(initial.current.totalRaisedBonus);
-  const [cheers, setCheers] = useState<CheerMessage[]>(initial.current.cheers);
 
   const marcheSearchRef = useRef<HTMLInputElement | null>(null);
 
@@ -136,13 +126,12 @@ export default function App() {
         joinedCircleIds,
         projects,
         totalRaisedBonus,
-        cheers,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage write errors
     }
-  }, [member, eventBookings, joinedCircleIds, projects, totalRaisedBonus, cheers]);
+  }, [member, eventBookings, joinedCircleIds, projects, totalRaisedBonus]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -219,17 +208,6 @@ export default function App() {
     setMember((m) => ({ ...m, points: m.points + Math.round(amount / 100) }));
   };
 
-  const handleAddCheer = (author: string, gradYear: string, message: string) => {
-    const now = new Date();
-    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(
-      now.getDate()
-    ).padStart(2, '0')}`;
-    setCheers((prev) => [
-      { id: `c-${Date.now()}`, author, gradYear, message, date: dateStr },
-      ...prev,
-    ]);
-  };
-
   const focusMarcheSearch = () => {
     marcheSearchRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => marcheSearchRef.current?.focus(), 250);
@@ -242,15 +220,9 @@ export default function App() {
         onNavigate={navigate}
         onBack={handleBack}
         onOpenLineModal={() => setModal({ type: 'line' })}
-        onOpenNotifications={() => {
-          setUnreadNotifications(0);
-          setModal({ type: 'notifications' });
-        }}
-        onOpenSettings={() => setModal({ type: 'settings' })}
         onOpenPrivacy={() => setModal({ type: 'privacy' })}
         onOpenTerms={() => setModal({ type: 'terms' })}
         onFocusMarcheSearch={focusMarcheSearch}
-        unreadNotifications={unreadNotifications}
       >
         {currentPage === 'home' && (
           <HomePage
@@ -276,18 +248,6 @@ export default function App() {
           <StoriesPage
             onOpenStory={(story) => setModal({ type: 'story', payload: { story } })}
             onOpenSubmitStory={() => setModal({ type: 'storySubmit' })}
-          />
-        )}
-
-        {currentPage === 'card' && (
-          <MemberCardPage
-            member={member}
-            onNavigate={navigate}
-            onOpenQr={() => setModal({ type: 'qr' })}
-            onOpenProfileEdit={() => setModal({ type: 'profileEdit' })}
-            onOpenPerks={() => setModal({ type: 'perks' })}
-            onOpenNewsletter={() => setModal({ type: 'newsletter' })}
-            onOpenCheers={() => setModal({ type: 'cheers' })}
           />
         )}
 
@@ -334,8 +294,6 @@ export default function App() {
         joinedCircleIds={joinedCircleIds}
         onToggleJoinCircle={handleToggleJoinCircle}
         onDonate={handleDonate}
-        cheers={cheers}
-        onAddCheer={handleAddCheer}
         onNotify={showToast}
       />
 

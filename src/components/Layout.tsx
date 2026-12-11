@@ -4,13 +4,10 @@ import {
   Menu,
   X,
   Search,
-  Settings,
-  Bell,
   ChevronRight,
   Home,
   Users,
   BookOpen,
-  CreditCard,
   Building2,
   HeartHandshake,
   Store,
@@ -25,12 +22,9 @@ interface LayoutProps {
   onNavigate: (page: PageId) => void;
   onBack: () => void;
   onOpenLineModal: () => void;
-  onOpenNotifications?: () => void;
-  onOpenSettings?: () => void;
   onOpenPrivacy?: () => void;
   onOpenTerms?: () => void;
   onFocusMarcheSearch?: () => void;
-  unreadNotifications?: number;
   children: React.ReactNode;
 }
 
@@ -38,7 +32,6 @@ const PAGE_TITLES: Record<PageId, string> = {
   home: '花農同窓会',
   u30: 'U-30コミュニティ＆イベント',
   stories: '卒業生インタビュー / 花農の『今』',
-  card: 'デジタル会員証・マイページ',
   about: '同窓会について',
   support: '母校支援・応援基金',
   marche: '同窓生お仕事マルシェ',
@@ -52,7 +45,6 @@ const NAV_ITEMS: { id: PageId; label: string; shortLabel: string; icon: React.Co
   { id: 'marche', label: '同窓生お仕事マルシェ', shortLabel: 'マルシェ', icon: Store },
   { id: 'support', label: '母校支援・応援基金', shortLabel: '母校支援', icon: HeartHandshake },
   { id: 'about', label: '同窓会について', shortLabel: '同窓会', icon: Building2 },
-  { id: 'card', label: 'デジタル会員証・マイページ', shortLabel: '会員証', icon: CreditCard },
   { id: 'contact', label: 'お問い合わせ・各種手続き', shortLabel: '手続き', icon: Mail },
 ];
 
@@ -61,12 +53,9 @@ export function Layout({
   onNavigate,
   onBack,
   onOpenLineModal,
-  onOpenNotifications,
-  onOpenSettings,
   onOpenPrivacy,
   onOpenTerms,
   onFocusMarcheSearch,
-  unreadNotifications = 2,
   children,
 }: LayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -198,46 +187,22 @@ export function Layout({
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
-                {currentPage === 'card' ? (
-                  <>
-                    <button
-                      onClick={onOpenSettings}
-                      className="w-10 h-10 flex items-center justify-center rounded-xl text-[#1F2A22] hover:bg-[#F2F0E2] transition-colors cursor-pointer"
-                      aria-label="会員設定"
-                    >
-                      <Settings className="w-5 h-5 stroke-[1.9]" />
-                    </button>
-                    <button
-                      onClick={onOpenNotifications}
-                      className="relative w-10 h-10 flex items-center justify-center rounded-xl text-[#1F2A22] hover:bg-[#F2F0E2] transition-colors cursor-pointer"
-                      aria-label="お知らせ通知"
-                    >
-                      <Bell className="w-5 h-5 stroke-[1.9]" />
-                      {unreadNotifications > 0 && (
-                        <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FF6E41]" />
-                      )}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    {currentPage === 'marche' && (
-                      <button
-                        onClick={onFocusMarcheSearch}
-                        className="w-10 h-10 flex items-center justify-center rounded-xl text-[#1F2A22] hover:bg-[#F2F0E2] transition-colors cursor-pointer"
-                        aria-label="ショップを検索"
-                      >
-                        <Search className="w-5 h-5 stroke-[2]" />
-                      </button>
-                    )}
-                    <button
-                      onClick={() => setDrawerOpen(true)}
-                      className="w-10 h-10 flex items-center justify-center rounded-xl text-[#1F2A22] hover:bg-[#F2F0E2] transition-colors cursor-pointer"
-                      aria-label="メニューを開く"
-                    >
-                      <Menu className="w-6 h-6 stroke-[2]" />
-                    </button>
-                  </>
+                {currentPage === 'marche' && (
+                  <button
+                    onClick={onFocusMarcheSearch}
+                    className="w-10 h-10 flex items-center justify-center rounded-xl text-[#1F2A22] hover:bg-[#F2F0E2] transition-colors cursor-pointer"
+                    aria-label="ショップを検索"
+                  >
+                    <Search className="w-5 h-5 stroke-[2]" />
+                  </button>
                 )}
+                <button
+                  onClick={() => setDrawerOpen(true)}
+                  className="w-10 h-10 flex items-center justify-center rounded-xl text-[#1F2A22] hover:bg-[#F2F0E2] transition-colors cursor-pointer"
+                  aria-label="メニューを開く"
+                >
+                  <Menu className="w-6 h-6 stroke-[2]" />
+                </button>
               </div>
             </>
           )}
@@ -258,24 +223,6 @@ export function Layout({
                 <span aria-hidden="true">/</span>
                 <span className="font-bold text-[#1F2A22]">{PAGE_TITLES[currentPage]}</span>
               </div>
-              {currentPage === 'card' && (
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={onOpenSettings}
-                    className="flex items-center gap-1.5 text-xs font-medium text-[#4B584E] hover:text-[#195E2F] cursor-pointer"
-                  >
-                    <Settings className="w-4 h-4" />
-                    会員設定
-                  </button>
-                  <button
-                    onClick={onOpenNotifications}
-                    className="flex items-center gap-1.5 text-xs font-medium text-[#4B584E] hover:text-[#195E2F] cursor-pointer"
-                  >
-                    <Bell className="w-4 h-4" />
-                    お知らせ ({unreadNotifications})
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         )}
